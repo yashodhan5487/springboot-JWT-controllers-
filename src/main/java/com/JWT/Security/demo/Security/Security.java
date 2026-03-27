@@ -43,6 +43,10 @@ public class Security {
         return new BCryptPasswordEncoder();
     }
 
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+        return config.getAuthenticationManager();
+    }
 
     @Bean
     private SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
