@@ -7,12 +7,12 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
-public class login {
+@RestController
+public class Login {
 
     @Autowired
     private AuthenticationManager authenticationManager;
@@ -34,9 +34,7 @@ public class login {
         );
 
         UserDetails userDetails = userDetailsService.loadUserByUsername(authRequest.getUsername());
-
         String jwt = jwtUtility.generateToken(userDetails);
-
         return ResponseEntity.ok(jwt);
     }
 }
